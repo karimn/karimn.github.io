@@ -30,11 +30,11 @@ Economist and applied Bayesian statistician with 10+ years building \textbf{hier
 
 \textbf{Methods:} Bayesian hierarchical modeling, state-space and longitudinal models, multistate survival and competing risks, joint longitudinal--survival (``digital twin'') models, cross-validation and predictive assessment (LFO-CV, PSIS-LOO), MCMC diagnostics and prior sensitivity, causal inference and randomized experiment design, Gaussian processes
 
-\textbf{Languages:} R (tidyverse), Python, Stan, Julia, SQL, C/C++
+\textbf{Languages:} R (tidyverse), Julia (Turing.jl), Python, Stan, SQL, C/C++
 
 \textbf{Agentic Workflows:} Built and maintain an agentic-workflow layer on Claude Code. At AstraZeneca the modeling team used it. Components include collaborative mathematical derivation, Stan diagnostic sub-agents, \texttt{targets} pipeline explorer, MCP-integrated skills for Domino, and reusable plugin templates codifying team Bayesian workflow conventions.
 
-\textbf{Infrastructure:} CmdStan / cmdstanr, \texttt{targets} pipelines, Domino, Docker, AWS, Databricks, Snowflake, PostgreSQL, git, SLURM
+\textbf{Infrastructure:} Snakemake, CmdStan / cmdstanr, \texttt{targets} pipelines, Domino, Docker, AWS, Databricks, Snowflake, PostgreSQL, git, SLURM
 
 \section*{Education}
 
@@ -50,6 +50,8 @@ Economist and applied Bayesian statistician with 10+ years building \textbf{hier
 \textbf{Principal} | \textit{zahrcast} \hfill Jul 2026 -- present
 \begin{itemize}
   \item Bayesian forecasting for oncology trials in flight. Joint models of tumor dynamics and multistate survival forecast what a trial will report at maturity from immature interim data, partially pooling historical trials, to support go/no-go and other interim decisions
+  \item Built Sia, zahrcast's forecasting platform in Julia (Turing.jl): each indication is a checked model declaration of states, markers and assessment schedules; historical borrowing with estimated prior inflation; validated by leave-future-out scoring, simulation-based calibration and machine-checked likelihood proofs
+  \item Retrospective case studies in four indications on completed trials, comparing interim-cut-off forecasts with the observed final results
 \end{itemize}
 
 \medskip

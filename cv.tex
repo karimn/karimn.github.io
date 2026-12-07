@@ -31,11 +31,11 @@ Economist and applied Bayesian statistician with 10+ years building \textbf{hier
 
 \textbf{Methods:} Bayesian hierarchical modeling, state-space and longitudinal models, multistate survival and competing risks, joint longitudinal--survival (``digital twin'') models, cross-validation and predictive assessment (LFO-CV, PSIS-LOO), MCMC diagnostics and prior sensitivity, causal inference and randomized experiment design, Gaussian processes
 
-\textbf{Languages:} R (tidyverse), Stan, Julia, SQL, C/C++
+\textbf{Languages:} R (tidyverse), Julia (Turing.jl), Stan, SQL, C/C++
 
 \textbf{Agentic Workflows for Statistical Modeling:} Built and maintain an agentic-workflow layer on Claude Code. At AstraZeneca the modeling team used it through an internal plugin marketplace. Components: collaborative mathematical derivation with Claude, Stan diagnostic sub-agents, prior sensitivity review, \texttt{targets} pipeline explorer, MCP-integrated skills for Domino job management, reusable plugin and skill templates codifying team conventions for Bayesian workflow.
 
-\textbf{Infrastructure:} CmdStan / cmdstanr, \texttt{targets} pipelines, Domino, Docker, AWS, Databricks, Snowflake, PostgreSQL, git, SLURM, RStudio / VS Code
+\textbf{Infrastructure:} Turing.jl, Snakemake pipelines on cloud VMs, CmdStan / cmdstanr, \texttt{targets} pipelines, Domino, Docker, AWS, Databricks, Snowflake, PostgreSQL, git, SLURM, RStudio / VS Code
 
 \section*{Education}
 
@@ -51,6 +51,10 @@ Economist and applied Bayesian statistician with 10+ years building \textbf{hier
 \textbf{Principal} | \textit{zahrcast} \hfill Jul 2026 -- present
 \begin{itemize}
   \item Bayesian forecasting for oncology trials in flight. Joint models of tumor dynamics and multistate survival forecast what a trial will report at maturity from immature interim data, partially pooling historical trials, to support go/no-go and other interim decisions
+  \item Designed and built Sia, zahrcast's forecasting platform: a pair of Julia packages (a numerical core and a Turing.jl harness) in which each indication is a short model declaration of states, transitions, burden markers, assessment schedules and endpoints, from which the model code is generated and checked
+  \item Borrowing from historical trials through a transfer prior built from their posterior, with an inflation factor estimated for each group of parameters so the forecast borrows less when the trials disagree
+  \item Validation built into the platform: leave-future-out scoring of each patient's forecast, simulation-based calibration, prior sensitivity, and machine-checked (Lean 4) proofs that the multistate likelihood matches its generative model for the supported model classes
+  \item Retrospective case studies in four indications (small-cell lung, colorectal, prostate and pancreatic cancer) on completed trials, forecasting at three interim cut-offs and comparing against the observed final results; published at \href{https://zahrcast.com/case-studies/}{zahrcast.com}
 \end{itemize}
 
 \medskip
@@ -109,6 +113,16 @@ Economist and applied Bayesian statistician with 10+ years building \textbf{hier
 \end{itemize}
 
 \section*{Projects}
+
+\subsection*{Sia: a Bayesian platform for forecasting ongoing oncology trials}
+
+\textbf{Problem.} A sponsor facing an interim decision needs to know what a trial will report at maturity, with honest uncertainty, while survival data are still immature. Each indication brings its own disease states, burden markers (tumor size, PSA, CA19-9) and assessment schedules, and hand-writing a joint model for each one is slow and error-prone.
+
+\textbf{Method.} Sia, zahrcast's forecasting platform, written in Julia. A client-side declaration names the states, transitions, endpoints, hierarchy levels, covariates, markers and assessment schedules; Sia checks it and generates a Turing.jl model that couples a mechanistic burden submodel to a multistate hazard model with Gaussian-process baseline hazards and interval censoring at assessments. Data after an interim cut-off are removed before the model is built. Historical trials enter through a transfer prior with an estimated inflation per parameter group. Posterior draws are rolled forward patient by patient to read off any endpoint. Fits run through a Snakemake pipeline in Docker on cloud VMs.
+
+\textbf{Validation.} Per-patient leave-future-out scores, simulation-based calibration, prior sensitivity, log-density regression gates in continuous integration, and Lean 4 proofs that the likelihood equals the probability the generative model assigns to an observed record, for the model classes covered.
+
+\textbf{Impact.} New indications are new declarations rather than new code: the four published case studies (small-cell lung, colorectal, prostate and pancreatic cancer) are four declarations on the same platform.
 
 \subsection*{Hierarchical state-space ``digital twin'' model for longitudinal tumor dynamics}
 

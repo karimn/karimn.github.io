@@ -1,6 +1,6 @@
 ---
 title: "Selected Technical Work"
-description: "Six projects: hierarchical state-space digital-twin tumor dynamics, multistate illness-death survival models, modular Stan inference infrastructure, leave-future-out cross-validation, an agentic-workflow layer for statistical modeling, and an agentic LLM Game Master for solo Ironsworn."
+description: "Seven projects: Sia, a Bayesian platform for forecasting ongoing oncology trials; hierarchical state-space digital-twin tumor dynamics, multistate illness-death survival models, modular Stan inference infrastructure, leave-future-out cross-validation, an agentic-workflow layer for statistical modeling, and an agentic LLM Game Master for solo Ironsworn."
 author: "Karim Naguib"
 anchor-sections: true
 ---
@@ -9,6 +9,7 @@ anchor-sections: true
 <aside class="project-index" aria-label="Project index">
   <p class="project-index-label">Contents</p>
   <ol>
+    <li><a href="#sia-a-bayesian-platform-for-forecasting-ongoing-oncology-trials">Sia forecasting platform</a></li>
     <li><a href="#hierarchical-state-space-digital-twin-model-for-longitudinal-tumor-dynamics">Digital twin tumor dynamics</a></li>
     <li><a href="#multistate-illness-death-survival-model-for-competing-risk-decomposition">Multistate illness-death survival</a></li>
     <li><a href="#modular-bayesian-inference-infrastructure-for-clinical-trial-analyses">Modular Stan infrastructure</a></li>
@@ -19,12 +20,45 @@ anchor-sections: true
 </aside>
 ```
 
-Six modeling and engineering projects. Each entry gives the problem, the method, and the result.
+Seven modeling and engineering projects. Each entry gives the problem, the method, and the result.
 
 ::: {.project}
 
 ::: {.project-number}
 01
+:::
+
+### Sia: a Bayesian platform for forecasting ongoing oncology trials
+
+::: {.project-section}
+::: {.project-section-label}
+Problem
+:::
+A sponsor facing an interim decision needs to know what a trial will report at maturity, with honest uncertainty, while the survival data are still immature. Each indication brings its own disease states, burden markers (tumor size, PSA, CA19-9), and assessment schedules, and hand-writing a joint model for each one is slow and error-prone.
+:::
+
+::: {.project-section}
+::: {.project-section-label}
+Method
+:::
+[Sia](https://zahrcast.com/sia/) is zahrcast's forecasting platform, written in Julia as two packages: a numerical core and a Turing.jl harness. A model declaration names the states, transitions, endpoints, hierarchy levels, covariates, markers, and assessment schedules. Sia checks the declaration and generates a model that couples a mechanistic burden submodel to a multistate hazard model, with Gaussian-process baseline hazards and interval censoring at assessments. Data after an interim cut-off are removed before the model is built. Historical trials enter through a transfer prior built from their posterior, with an inflation factor estimated for each group of parameters, so the forecast borrows less when the trials disagree. Posterior draws are rolled forward patient by patient, and any endpoint is read off the simulated trials. Fits run through a Snakemake pipeline in Docker on cloud VMs.
+
+Validation is part of the platform: per-patient leave-future-out scores, simulation-based calibration, prior sensitivity, log-density regression gates in continuous integration, and Lean 4 proofs that the likelihood equals the probability the generative model assigns to an observed record, for the model classes those proofs cover.
+:::
+
+::: {.project-section}
+::: {.project-section-label}
+Impact
+:::
+A new indication is a new declaration rather than new code. The four [case studies](https://zahrcast.com/case-studies/) on zahrcast.com (small-cell lung, colorectal, prostate, and pancreatic cancer) are four declarations on the same platform; each forecasts a completed trial from three interim cut-offs and compares the forecasts with the results the trial reported.
+:::
+
+:::
+
+::: {.project}
+
+::: {.project-number}
+02
 :::
 
 ### Hierarchical state-space "digital twin" model for longitudinal tumor dynamics
@@ -56,7 +90,7 @@ Extracts tumor-dynamics signal from Phase 2 and historical trial data to forecas
 ::: {.project}
 
 ::: {.project-number}
-02
+03
 :::
 
 ### Multistate illness-death survival model for competing-risk decomposition
@@ -88,7 +122,7 @@ Makes competing-risk and informative-censoring structure explicit in survival co
 ::: {.project}
 
 ::: {.project-number}
-03
+04
 :::
 
 ### Modular Bayesian inference infrastructure for clinical trial analyses
@@ -120,7 +154,7 @@ The same components feed multiple concurrent trial analyses with consistent diag
 ::: {.project}
 
 ::: {.project-number}
-04
+05
 :::
 
 ### Leave-future-out cross-validation for hierarchical longitudinal–survival models
@@ -152,7 +186,7 @@ Predictive-accuracy curves by forecast horizon for both biomarker and survival o
 ::: {.project}
 
 ::: {.project-number}
-05
+06
 :::
 
 ### Agentic-workflow layer for Bayesian statistical modeling
@@ -184,7 +218,7 @@ Derivations are checked collaboratively and documented, instead of done by one p
 ::: {.project}
 
 ::: {.project-number}
-06
+07
 :::
 
 ### Agentic Game Master for solo Ironsworn
