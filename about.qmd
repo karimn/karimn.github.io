@@ -37,7 +37,7 @@ I built and maintain an agentic-workflow layer on Claude Code. At AstraZeneca th
 
 #### Tools
 
-RStudio · VS Code · cmdstanr · `targets` workflow management · AWS EC2/S3/ECR · Azure · Docker · SLURM · Databricks · Domino · Git & GitHub · Snowflake · PostgreSQL
+RStudio · VS Code · Turing.jl · Snakemake · cmdstanr · `targets` workflow management · AWS EC2/S3/ECR · Azure · Docker · SLURM · Databricks · Domino · Git & GitHub · Snowflake · PostgreSQL
 
 ## Education
 
@@ -77,6 +77,11 @@ Jul 2026 — present
 :::
 
 Bayesian forecasting for oncology trials in flight. Joint models of tumor dynamics and multistate survival forecast what a trial will report at maturity from immature interim data, partially pooling historical trials. The forecasts support go/no-go and other interim decisions.
+
+* Designed and built [Sia](https://zahrcast.com/sia/), zahrcast's forecasting platform: Julia packages (a numerical core and a Turing.jl harness) in which each indication is a short model declaration of states, transitions, burden markers, assessment schedules, and endpoints, from which the model code is generated and checked.
+* Historical trials enter through a transfer prior built from their posterior, with an inflation factor estimated for each group of parameters, so the forecast borrows less when the trials disagree.
+* Validation built into the platform: leave-future-out scoring of each patient's forecast, simulation-based calibration, prior sensitivity, and machine-checked (Lean 4) proofs that the multistate likelihood matches its generative model for the supported model classes.
+* [Retrospective case studies](https://zahrcast.com/case-studies/) in small-cell lung, colorectal, prostate, and pancreatic cancer: forecasts at three interim cut-offs of completed trials, compared against the results each trial reported.
 
 ::: {.d-flex .justify-content-between}
 ::: {}
