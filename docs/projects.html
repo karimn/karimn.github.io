@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Karim Naguib">
-<meta name="description" content="Six projects: hierarchical state-space digital-twin tumor dynamics, multistate illness-death survival models, modular Stan inference infrastructure, leave-future-out cross-validation, an agentic-workflow layer for statistical modeling, and an agentic LLM Game Master for solo Ironsworn.">
+<meta name="description" content="Seven projects: Sia, a Bayesian platform for forecasting ongoing oncology trials; hierarchical state-space digital-twin tumor dynamics, multistate illness-death survival models, modular Stan inference infrastructure, leave-future-out cross-validation, an agentic-workflow layer for statistical modeling, and an agentic LLM Game Master for solo Ironsworn.">
 
 <title>Selected Technical Work – Karim Naguib</title>
 <style>
@@ -79,7 +79,7 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Selected Technical Work – Karim Naguib">
-<meta property="og:description" content="Six projects: hierarchical state-space digital-twin tumor dynamics, multistate illness-death survival models, modular Stan inference infrastructure, leave-future-out cross-validation, an agentic-workflow layer for statistical modeling, and an agentic LLM Game Master for solo Ironsworn.">
+<meta property="og:description" content="Seven projects: Sia, a Bayesian platform for forecasting ongoing oncology trials; hierarchical state-space digital-twin tumor dynamics, multistate illness-death survival models, modular Stan inference infrastructure, leave-future-out cross-validation, an agentic-workflow layer for statistical modeling, and an agentic LLM Game Master for solo Ironsworn.">
 <meta property="og:image" content="https://karimn.co/og-image.png">
 <meta property="og:site_name" content="Karim Naguib">
 <meta property="og:image:height" content="630">
@@ -161,6 +161,7 @@ ul.task-list li input[type="checkbox"] {
 <aside class="project-index" aria-label="Project index">
   <p class="project-index-label">Contents</p>
   <ol>
+    <li><a href="#sia-a-bayesian-platform-for-forecasting-ongoing-oncology-trials">Sia forecasting platform</a></li>
     <li><a href="#hierarchical-state-space-digital-twin-model-for-longitudinal-tumor-dynamics">Digital twin tumor dynamics</a></li>
     <li><a href="#multistate-illness-death-survival-model-for-competing-risk-decomposition">Multistate illness-death survival</a></li>
     <li><a href="#modular-bayesian-inference-infrastructure-for-clinical-trial-analyses">Modular Stan infrastructure</a></li>
@@ -169,10 +170,37 @@ ul.task-list li input[type="checkbox"] {
     <li><a href="#agentic-game-master-for-solo-ironsworn">Agentic Game Master</a></li>
   </ol>
 </aside>
-<p>Six modeling and engineering projects. Each entry gives the problem, the method, and the result.</p>
+<p>Seven modeling and engineering projects. Each entry gives the problem, the method, and the result.</p>
 <div class="project">
 <div class="project-number">
 <p>01</p>
+</div>
+<section id="sia-a-bayesian-platform-for-forecasting-ongoing-oncology-trials" class="level3">
+<h3 class="anchored" data-anchor-id="sia-a-bayesian-platform-for-forecasting-ongoing-oncology-trials">Sia: a Bayesian platform for forecasting ongoing oncology trials</h3>
+<div class="project-section">
+<div class="project-section-label">
+<p>Problem</p>
+</div>
+<p>A sponsor facing an interim decision needs to know what a trial will report at maturity, with honest uncertainty, while the survival data are still immature. Each indication brings its own disease states, burden markers (tumor size, PSA, CA19-9), and assessment schedules, and hand-writing a joint model for each one is slow and error-prone.</p>
+</div>
+<div class="project-section">
+<div class="project-section-label">
+<p>Method</p>
+</div>
+<p><a href="https://zahrcast.com/sia/">Sia</a> is zahrcast’s forecasting platform, written in Julia as two packages: a numerical core and a Turing.jl harness. A model declaration names the states, transitions, endpoints, hierarchy levels, covariates, markers, and assessment schedules. Sia checks the declaration and generates a model that couples a mechanistic burden submodel to a multistate hazard model, with Gaussian-process baseline hazards and interval censoring at assessments. Data after an interim cut-off are removed before the model is built. Historical trials enter through a transfer prior built from their posterior, with an inflation factor estimated for each group of parameters, so the forecast borrows less when the trials disagree. Posterior draws are rolled forward patient by patient, and any endpoint is read off the simulated trials. Fits run through a Snakemake pipeline in Docker on cloud VMs.</p>
+<p>Validation is part of the platform: per-patient leave-future-out scores, simulation-based calibration, prior sensitivity, log-density regression gates in continuous integration, and Lean 4 proofs that the likelihood equals the probability the generative model assigns to an observed record, for the model classes those proofs cover.</p>
+</div>
+<div class="project-section">
+<div class="project-section-label">
+<p>Impact</p>
+</div>
+<p>A new indication is a new declaration rather than new code. The four <a href="https://zahrcast.com/case-studies/">case studies</a> on zahrcast.com (small-cell lung, colorectal, prostate, and pancreatic cancer) are four declarations on the same platform; each forecasts a completed trial from three interim cut-offs and compares the forecasts with the results the trial reported.</p>
+</div>
+</section>
+</div>
+<div class="project">
+<div class="project-number">
+<p>02</p>
 </div>
 <section id="hierarchical-state-space-digital-twin-model-for-longitudinal-tumor-dynamics" class="level3">
 <h3 class="anchored" data-anchor-id="hierarchical-state-space-digital-twin-model-for-longitudinal-tumor-dynamics">Hierarchical state-space “digital twin” model for longitudinal tumor dynamics</h3>
@@ -198,7 +226,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="project">
 <div class="project-number">
-<p>02</p>
+<p>03</p>
 </div>
 <section id="multistate-illness-death-survival-model-for-competing-risk-decomposition" class="level3">
 <h3 class="anchored" data-anchor-id="multistate-illness-death-survival-model-for-competing-risk-decomposition">Multistate illness-death survival model for competing-risk decomposition</h3>
@@ -224,7 +252,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="project">
 <div class="project-number">
-<p>03</p>
+<p>04</p>
 </div>
 <section id="modular-bayesian-inference-infrastructure-for-clinical-trial-analyses" class="level3">
 <h3 class="anchored" data-anchor-id="modular-bayesian-inference-infrastructure-for-clinical-trial-analyses">Modular Bayesian inference infrastructure for clinical trial analyses</h3>
@@ -250,7 +278,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="project">
 <div class="project-number">
-<p>04</p>
+<p>05</p>
 </div>
 <section id="leave-future-out-cross-validation-for-hierarchical-longitudinalsurvival-models" class="level3">
 <h3 class="anchored" data-anchor-id="leave-future-out-cross-validation-for-hierarchical-longitudinalsurvival-models">Leave-future-out cross-validation for hierarchical longitudinal–survival models</h3>
@@ -276,7 +304,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="project">
 <div class="project-number">
-<p>05</p>
+<p>06</p>
 </div>
 <section id="agentic-workflow-layer-for-bayesian-statistical-modeling" class="level3">
 <h3 class="anchored" data-anchor-id="agentic-workflow-layer-for-bayesian-statistical-modeling">Agentic-workflow layer for Bayesian statistical modeling</h3>
@@ -302,7 +330,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="project">
 <div class="project-number">
-<p>06</p>
+<p>07</p>
 </div>
 <section id="agentic-game-master-for-solo-ironsworn" class="level3">
 <h3 class="anchored" data-anchor-id="agentic-game-master-for-solo-ironsworn">Agentic Game Master for solo Ironsworn</h3>

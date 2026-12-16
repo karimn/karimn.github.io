@@ -86,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-subtitle','listing-description','listing-date','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-title","listing-subtitle","listing-description","listing-author","listing-date","listing-categories","listing-image","listing-engine","listing-julia","listing-execute","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-external-link","listing-link-citations","listing-citations-hover","listing-nocite","listing-references"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-title","listing-subtitle","listing-description","listing-author","listing-date","listing-date-modified","listing-categories","listing-image","listing-engine","listing-julia","listing-execute","listing-path","listing-outputHref","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-external-link","listing-link-citations","listing-citations-hover","listing-nocite","listing-references"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -251,7 +251,7 @@ window.Quarto = {
 A Bayesian joint model that uses tumour scans as survival evidence
 </p>
 <p class="writing-entry-description">
-Our new paper couples a mechanistic model of tumour growth to a multistate survival model and fits both at once. In a small-cell lung cancer case study, it forecasts the mature progression-free survival curve from nine patients, and converges on overall survival eight months before it read out.
+Our new paper couples a mechanistic model of tumour growth to a multistate survival model and fits both at once. In a small-cell lung cancer case study, its forecasts from nine patients contain the mature median survival in both arms, and it narrows overall survival to a window of about five months eight months before it read out.
 </p>
 </div>
 </article>

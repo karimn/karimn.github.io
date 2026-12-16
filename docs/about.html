@@ -182,7 +182,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="tools" class="level4">
 <h4 data-anchor-id="tools">Tools</h4>
-<p>RStudio · VS Code · cmdstanr · <code>targets</code> workflow management · AWS EC2/S3/ECR · Azure · Docker · SLURM · Databricks · Domino · Git &amp; GitHub · Snowflake · PostgreSQL</p>
+<p>RStudio · VS Code · Turing.jl · Snakemake · cmdstanr · <code>targets</code> workflow management · AWS EC2/S3/ECR · Azure · Docker · SLURM · Databricks · Domino · Git &amp; GitHub · Snowflake · PostgreSQL</p>
 </section>
 </section>
 <section id="education" class="level2">
@@ -218,6 +218,12 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <p>Bayesian forecasting for oncology trials in flight. Joint models of tumor dynamics and multistate survival forecast what a trial will report at maturity from immature interim data, partially pooling historical trials. The forecasts support go/no-go and other interim decisions.</p>
+<ul>
+<li>Designed and built <a href="https://zahrcast.com/sia/">Sia</a>, zahrcast’s forecasting platform: Julia packages (a numerical core and a Turing.jl harness) in which each indication is a short model declaration of states, transitions, burden markers, assessment schedules, and endpoints, from which the model code is generated and checked.</li>
+<li>Historical trials enter through a transfer prior built from their posterior, with an inflation factor estimated for each group of parameters, so the forecast borrows less when the trials disagree.</li>
+<li>Validation built into the platform: leave-future-out scoring of each patient’s forecast, simulation-based calibration, prior sensitivity, and machine-checked (Lean 4) proofs that the multistate likelihood matches its generative model for the supported model classes.</li>
+<li><a href="https://zahrcast.com/case-studies/">Retrospective case studies</a> in small-cell lung, colorectal, prostate, and pancreatic cancer: forecasts at three interim cut-offs of completed trials, compared against the results each trial reported.</li>
+</ul>
 <div class="d-flex justify-content-between">
 <div>
 <p>Senior Data Scientist — <em>AstraZeneca</em></p>
